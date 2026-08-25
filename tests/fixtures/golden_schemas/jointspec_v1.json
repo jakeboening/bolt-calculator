@@ -1,0 +1,94 @@
+{
+  "bolt_material": {
+    "E_mpa": 199948.0,
+    "Fsu_mpa": null,
+    "Fsy_mpa": null,
+    "Ftu_mpa": 895.0,
+    "Fty_mpa": 585.0,
+    "alpha_per_k": null,
+    "name": "A286",
+    "nu": 0.29
+  },
+  "factors": {
+    "fitting_factor": 1.15,
+    "fs_sep": 1.2,
+    "fs_ult": 1.4,
+    "fs_yield": 1.25
+  },
+  "flange1_material": {
+    "E_mpa": 193053.0,
+    "Fsu_mpa": null,
+    "Fsy_mpa": null,
+    "Ftu_mpa": 505.0,
+    "Fty_mpa": 215.0,
+    "alpha_per_k": null,
+    "name": "304 SST",
+    "nu": 0.29
+  },
+  "flange2_material": {
+    "E_mpa": 193053.0,
+    "Fsu_mpa": null,
+    "Fsy_mpa": null,
+    "Ftu_mpa": 505.0,
+    "Fty_mpa": 215.0,
+    "alpha_per_k": null,
+    "name": "304 SST",
+    "nu": 0.29
+  },
+  "format_version": 1,
+  "geometry": {
+    "bolt_circle_dia_mm": null,
+    "engagement_length_mm": null,
+    "flange1_thk_mm": 12.0,
+    "flange2_thk_mm": 10.0,
+    "flange_id_mm": 0.0,
+    "flange_od_mm": 60.0,
+    "gasket": null,
+    "hole_dia_mm": 17.0,
+    "joint_type": "single_bolt",
+    "n_bolts": 1,
+    "tapped": false,
+    "washer": {
+      "E_mpa": 200000.0,
+      "id_mm": 17.0,
+      "nu": 0.29,
+      "od_mm": 30.0,
+      "thk_mm": 3.0
+    }
+  },
+  "loads": {
+    "axial_force_n": 11071.0,
+    "delta_t_k": 0.0,
+    "load_plane_factor": 0.5,
+    "load_radius_mm": 20.0,
+    "moment_nmm": 0.0,
+    "pressure_mpa": 0.0,
+    "shear_force_n": 0.0
+  },
+  "nut_material": {
+    "E_mpa": 193053.0,
+    "Fsu_mpa": null,
+    "Fsy_mpa": null,
+    "Ftu_mpa": 505.0,
+    "Fty_mpa": 215.0,
+    "alpha_per_k": null,
+    "name": "304 SST",
+    "nu": 0.29
+  },
+  "preload": {
+    "direct_force_n": 11120.0,
+    "friction_class": "Krytox 240",
+    "method": "direct",
+    "percent_yield": null,
+    "tool_scatter": 0.25,
+    "torque_nmm": null,
+    "turn_deg": null
+  },
+  "thread": {
+    "d_nom_mm": 15.875,
+    "designation": "5/8-11 UNC",
+    "fit": "2A/2B",
+    "pitch_mm": 2.309091,
+    "series": "UNC"
+  }
+}

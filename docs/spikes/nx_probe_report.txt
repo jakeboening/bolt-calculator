@@ -1,0 +1,59 @@
+======================================================================
+a1. PYTHON
+  version: 3.11.9 (main, Jul 11 2024, 18:12:53) [MSC v.1929 64 bit (AMD64)]
+  executable: C:\Program Files\Siemens\NX2412\NXBIN\run_journal.exe
+  maxsize 64-bit: True
+  IsBatch: True
+a2. STDLIB
+OK   import json -> 'json'
+OK   import csv -> 'csv'
+OK   import hashlib -> 'hashlib'
+OK   import dataclasses -> 'dataclasses'
+OK   import typing -> 'typing'
+OK   import pathlib -> 'pathlib'
+OK   import sqlite3 -> 'sqlite3'
+OK   import ctypes -> 'ctypes'
+OK   import multiprocessing -> 'multiprocessing'
+a3. THIRD-PARTY
+FAIL import numpy -> ModuleNotFoundError: No module named 'numpy'
+FAIL import scipy -> ModuleNotFoundError: No module named 'scipy'
+a4. PATHS
+  __file__: C:\src\bolt-calculator\docs\spikes\probe_nx_capabilities.py
+  cwd: C:\src\bolt-calculator
+  sys.path[:5]: ['C:\\src\\bolt-calculator\\docs\\spikes', 'C:\\Program Files\\Siemens\\NX2412\\nxbin\\python', 'C:\\Program Files\\Siemens\\NX2412\\nxbin\\python\\Python311.zip', 'C:\\Program Files\\Siemens\\NX2412\\design_tools\\checkmate\\python', 'C:\\Program Files\\Siemens\\NX2412\\automated_testing\\python']
+  BOLTCALC_HOME: <unset>
+OK   import boltcalc_contracts -> 1
+OK   CsvCatalogs load + thread('5/8-11 UNC') -> 15.875
+a5/a6. PART ATTRIBUTES + EXPRESSIONS (batch part)
+OK   NewDisplay part -> <NXOpen.Part object at 0x0000023617F2A080>
+OK   string attr round-trip len=256 -> 256
+OK   string attr round-trip len=1024 -> 1024
+OK   string attr round-trip len=4000 -> 4000
+OK   string attr round-trip len=8000 -> 8000
+OK   string attr round-trip len=16000 -> 16000
+OK   string attr round-trip len=65000 -> 65000
+OK   string attr round-trip len=132000 -> 132000
+OK   many attrs (40 chunks of 4000) -> 'ok'
+OK   expression create bj_probe_len=12.5 mm -> <NXOpen.Expression object at 0x000002361A067FC0>
+OK   expression read back -> (12.5, 'MilliMeter')
+c1. LICENSES (from siemens_SSQ.dat candidates)
+OK   Reserve('nx_adv_sim_nu', None) -> (None, True)
+OK   Reserve('nx_design_sim', None) -> (None, True)
+OK   Reserve('nastran', None) -> (None, True)
+OK   Reserve('gfem_nastran', None) -> (None, True)
+OK   Reserve('nx_nastran_export', None) -> (None, True)
+FAIL Reserve('simcenter_token', None) -> NXException: License Error, The check out of a feature failed because its token feature does not exist.
+FAIL Reserve('adv_sim', None) -> NXException: The requested license feature is not available.
+FAIL Reserve('advsim', None) -> NXException: The requested license feature is not available.
+FAIL Reserve('sc3d', None) -> NXException: The requested license feature is not available.
+  reserved: ['nx_adv_sim_nu', 'nx_design_sim', 'nastran', 'gfem_nastran', 'nx_nastran_export']
+c2. CAE PART CREATION (batch)
+OK   import NXOpen.CAE -> 'NXOpen'
+OK   FileNew CaeFemTemplate (blank) -> <NXOpen.CAE.FemPart object at 0x00000236178AF670>
+FAIL template presentations -> AttributeError: 'NXOpen.FileNew' object has no attribute 'GetTemplatePresentations'
+OK   Release('nx_adv_sim_nu') -> None
+OK   Release('nx_design_sim') -> None
+OK   Release('nastran') -> None
+OK   Release('gfem_nastran') -> None
+OK   Release('nx_nastran_export') -> None
+======================================================================

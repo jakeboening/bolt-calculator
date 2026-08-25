@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+*.nbc
+*.nbi
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Large local artifacts (FEM sampling campaigns)
+samples/
+
+# Sibling project, published separately
+arp1833-calculator/

@@ -1,0 +1,14 @@
+friction_class,mu_min,mu_max,mu_mean,variance,source
+"Dry, No Lube",0.14169999999999996,0.4141,0.2779,0.0454,Aerojet
+"Teflon Lube, S-122",0.0829,0.1711,0.127,0.0147,Aerojet
+Fel Pro C5A,0.061399999999999996,0.12919999999999998,0.0953,0.0113,Aerojet
+DC-111,0.2649,0.4125,0.3387,0.0246,Aerojet
+Braycote 601,0.07500000000000001,0.20400000000000001,0.1395,0.0215,Aerojet
+Krytox 240,0.08,0.12,0.1,,DuPont
+"Steel, Zinc Plated, Dry",0.136,0.204,0.17,,Mil-Hdbk-60
+"Steel, Dry, Cad. Plated, Dry",0.096,0.144,0.12,,Mil-Hdbk-60
+"Steel on Bronze, Dry",0.12,0.18,0.15,,Mil-Hdbk-60
+"Steel, Machine Oil",0.12,0.18,0.15,,Mil-Hdbk-60
+"Steel, Moly Grease",0.088,0.132,0.11,,Mil-Hdbk-60
+"CRES w/Silver Plate, Dry",0.112,0.168,0.14,,Mil-Hdbk-60
+"Titanium, Moly. Grease",0.08,0.12,0.1,,Mil-Hdbk-60 (mu_min corrected from 0.8 typo)

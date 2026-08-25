@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boltcalc"
+version = "0.1.0"
+description = "Bolted-joint calculator: browser tool, analytical core, axisymmetric FEM, and NX 2412 add-in"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.3",
+    "scipy>=1.17",
+    "scikit-fem>=12",
+    "numba>=0.65",
+]
+
+[project.optional-dependencies]
+sampling = ["pyarrow>=17"]
+train = ["torch"]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3",
+    "pyinstrument>=5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: FEM verification tests (nightly)",
+    "model: surrogate quality gates (require trained model + holdout)",
+    "nx: journal tests against stubbed NXOpen (subprocess)",
+    "simval: Simcenter validation gates (require NX box + licenses)",
+]
+addopts = "-m 'not slow and not model and not simval'"

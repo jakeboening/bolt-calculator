@@ -1,0 +1,293 @@
+<header class="page-header">
+      <div class="header-copy">
+        <h1 class="app-title">Bolt Stress Calculator</h1>
+
+        <div class="document-meta">
+          <label class="meta-field" for="document-id">
+            Document ID
+            <input id="document-id" type="text" value="" spellcheck="false" />
+          </label>
+          <label class="meta-field" for="document-title">
+            Report title
+            <input
+              id="document-title"
+              type="text"
+              value="Bolted joint analysis"
+              spellcheck="false"
+            />
+          </label>
+        </div>
+
+        <div class="case-toolbar panel">
+          <p class="case-field-derived">
+            Case name <strong id="derived-case-name"></strong>
+          </p>
+          <div class="case-actions">
+            <button type="button" id="save-case-button" class="primary-button">Save case</button>
+            <select id="case-select" aria-label="Saved cases"></select>
+            <button type="button" id="load-case-button" class="secondary-button">Load</button>
+            <button type="button" id="delete-case-button" class="danger-button">Delete</button>
+          </div>
+          <div class="case-actions case-actions-export">
+            <button type="button" id="export-case-button" class="secondary-button">Export case</button>
+            <button type="button" id="export-all-cases-button" class="secondary-button">Export all cases</button>
+            <button type="button" id="import-case-button" class="secondary-button">Import case…</button>
+            <input id="import-case-input" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p id="case-status" class="case-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <button type="button" id="reset-button" class="secondary-button">Reset defaults</button>
+    </header>
+
+    <main class="layout">
+      <form id="calculator-form" class="panel input-panel">
+        <h2>Inputs</h2>
+
+        <section class="input-section">
+          <h3>Pressure &amp; geometry</h3>
+          <div class="field-grid">
+            <label>
+              <span class="field-label">Pressure, q <span class="units">MPa</span></span>
+              <input id="q" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Groove OD, ODPI <span class="units">mm</span></span>
+              <input id="odPi" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Flange OD, Df,OD <span class="units">mm</span></span>
+              <input id="dFod" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Flange ID, Df,ID <span class="units">mm</span></span>
+              <input id="dFid" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Thickness, flange, Lc <span class="units">mm</span></span>
+              <input id="lFlange" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Poisson ratio, ν</span>
+              <input id="poisson" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Temperature initial, Ti <span class="units">°C</span></span>
+              <input id="tInitial" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Temperature final, Tf <span class="units">°C</span></span>
+              <input id="tFinal" type="number" step="any" />
+            </label>
+          </div>
+        </section>
+
+        <section class="input-section">
+          <h3>Materials &amp; friction</h3>
+          <div class="field-grid">
+            <label>
+              <span class="field-label">Material, bolt</span>
+              <select id="materialBolt">
+                <option value="A-286">A-286</option>
+                <option value="Inconel 718">Inconel 718</option>
+                <option value="MP-159">MP-159</option>
+                <option value="316 SST">316 SST</option>
+                <option value="Gr 12.9 Steel">Gr 12.9 Steel</option>
+                <option value="Ti 6Al-4V" selected>Ti 6Al-4V</option>
+                <option value="Mo 361 22mm">Mo 361 22mm</option>
+                <option value="Mo 361 25mm">Mo 361 25mm</option>
+                <option value="TZM">TZM</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Material, flange</span>
+              <select id="materialFlange">
+                <option value="A-286">A-286</option>
+                <option value="Inconel 718">Inconel 718</option>
+                <option value="MP-159">MP-159</option>
+                <option value="316 SST">316 SST</option>
+                <option value="Gr 12.9 Steel">Gr 12.9 Steel</option>
+                <option value="Ti 6Al-4V">Ti 6Al-4V</option>
+                <option value="Mo 361 22mm" selected>Mo 361 22mm</option>
+                <option value="Mo 361 25mm">Mo 361 25mm</option>
+                <option value="TZM">TZM</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Material, washer</span>
+              <select id="materialWasher">
+                <option value="A-286">A-286</option>
+                <option value="Inconel 718">Inconel 718</option>
+                <option value="MP-159">MP-159</option>
+                <option value="316 SST">316 SST</option>
+                <option value="Gr 12.9 Steel">Gr 12.9 Steel</option>
+                <option value="Ti 6Al-4V">Ti 6Al-4V</option>
+                <option value="Mo 361 22mm">Mo 361 22mm</option>
+                <option value="Mo 361 25mm" selected>Mo 361 25mm</option>
+                <option value="TZM">TZM</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Friction surface, flange</span>
+              <select id="frictionFlange">
+                <option value="NiPTFE" selected>NiPTFE</option>
+                <option value="Molybdenum">Molybdenum</option>
+                <option value="Stainless Steel">Stainless Steel</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Friction surface, bolt</span>
+              <select id="frictionBolt">
+                <option value="NiPTFE" selected>NiPTFE</option>
+                <option value="Molybdenum">Molybdenum</option>
+                <option value="Stainless Steel">Stainless Steel</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Friction surface, nut</span>
+              <select id="frictionNut">
+                <option value="NiPTFE">NiPTFE</option>
+                <option value="Molybdenum">Molybdenum</option>
+                <option value="Stainless Steel" selected>Stainless Steel</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="input-section">
+          <h3>Washer</h3>
+          <div class="field-grid">
+            <label>
+              <span class="field-label">Washer type</span>
+              <select id="washerType">
+                <option value="custom">Custom washer (E×A/L)</option>
+                <option value="belleville">Belleville stack</option>
+              </select>
+            </label>
+            <div id="custom-washer-panel" class="belleville-panel washer-mode-panel">
+              <div class="belleville-header">
+                <strong>Custom washer dimensions</strong>
+                <span class="field-hint">Stiffness = Ewasher×Aw/L. Blank fields use flange OD/ID and Lwasher.</span>
+              </div>
+              <div class="custom-washer-grid">
+                <label>
+                  <span class="field-label">Washer OD, Dw,OD <span class="units">mm</span></span>
+                  <input id="customWasherOd" type="number" step="any" placeholder="Defaults to Df,OD" />
+                </label>
+                <label>
+                  <span class="field-label">Washer ID, Dw,ID <span class="units">mm</span></span>
+                  <input id="customWasherId" type="number" step="any" placeholder="Defaults to Df,ID" />
+                </label>
+                <label>
+                  <span class="field-label">Washer thickness, Lw <span class="units">mm</span></span>
+                  <input id="customWasherThickness" type="number" step="any" placeholder="Defaults to Lwasher" />
+                </label>
+              </div>
+            </div>
+            <label id="lWasher-field">
+              <span class="field-label">Thickness, washer grip, Lwasher <span class="units">mm</span></span>
+              <input id="lWasher" type="number" step="any" />
+              <span class="field-hint">Thermal grip length in Belleville mode</span>
+            </label>
+            <div id="belleville-panel" class="belleville-panel washer-mode-panel">
+              <div class="belleville-header">
+                <strong>Belleville washers</strong>
+                <span class="field-hint">Spring rate at working load. Stack is rigid when load reaches flat load.</span>
+              </div>
+              <div id="belleville-rows" class="belleville-rows"></div>
+              <button type="button" id="add-belleville" class="secondary-button">Add Belleville stack</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="input-section">
+          <h3>Bolt &amp; torque</h3>
+          <div class="field-grid">
+            <label>
+              <span class="field-label">Number of bolts, Nbolts</span>
+              <input id="nBolts" type="number" step="1" min="1" />
+            </label>
+            <label>
+              <span class="field-label">Bolt type</span>
+              <select id="boltType">
+                <option value="bolt">Solid bolt</option>
+                <option value="bnut">B-nut (hollow)</option>
+              </select>
+            </label>
+            <label>
+              <span class="field-label">Bolt thread major diameter, Dthd <span class="units">mm</span></span>
+              <input id="dThd" type="number" step="any" />
+            </label>
+            <label id="bnut-od-field">
+              <span class="field-label">B-nut outer diameter, Db,OD <span class="units">mm</span></span>
+              <input id="bnutOd" type="number" step="any" placeholder="Outer diameter of B-nut" />
+              <span class="field-hint">Tensile area = π/4×(Db,OD²−Dthd²), with Dthd as the bore/ID</span>
+            </label>
+            <label>
+              <span class="field-label">Bolt thread pitch, Pthd <span class="units">mm</span></span>
+              <input id="pThd" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Bolt thread length, Lb,th <span class="units">mm</span></span>
+              <input id="lHousingThread" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Bolt tensile area, At (custom) <span class="units">mm²</span></span>
+              <input id="customTensileArea" type="number" step="any" placeholder="Auto from Dthd, Pthd" />
+              <span class="field-hint">Blank uses 0.7854×(Dthd−0.9743×Pthd)²</span>
+            </label>
+            <label>
+              <span class="field-label">Bolt thread half angle, β <span class="units">°</span></span>
+              <input id="beta" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Bolt head diameter, dhead <span class="units">mm</span></span>
+              <input id="dHead" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Friction coefficient, threads, μt</span>
+              <input id="muThread" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Friction coefficient, head, μn</span>
+              <input id="muHead" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Nominal torque, T <span class="units">N·m</span></span>
+              <input id="torque" type="number" step="any" />
+            </label>
+            <label>
+              <span class="field-label">Torque uncertainty, UT <span class="units">%</span></span>
+              <input id="torqueUncertainty" type="number" step="any" />
+            </label>
+          </div>
+        </section>
+      </form>
+
+      <section class="panel results-panel">
+        <h2>Loads and stresses</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Symbol</th>
+                <th>Value</th>
+                <th>Units</th>
+                <th>Formula</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel summary-panel">
+        <h2 id="summary-title">Joint summary μ = 0.2</h2>
+        <div id="summary-panel" class="summary-grid"></div>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p>Confidential engineering calculator. Saved cases stay in this browser only.</p>
+    </footer>

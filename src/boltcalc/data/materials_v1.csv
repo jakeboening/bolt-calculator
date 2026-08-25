@@ -1,0 +1,35 @@
+name,E_mpa,nu,Fty_mpa,Ftu_mpa,Fsy_mpa,Fsu_mpa,alpha_per_k,source,spec
+"Al, 5052-H32",69637.046,0.33,151.685,213.737,86.46,131.0,,"Metallic Materials Properties Development and Standardization, January 2003",AMS-4016
+"Al, 6061-T6, T651, & T62",68258.094,0.33,241.316,289.58,137.55,186.158,,"Metallic Materials Properties Development and Standardization, January 2003","AMS-4117, AMS 4128, AMS 4115, AMS 4116, & AMS-QQ-A-225/8"
+"Al, 7075-T6, T651, & T62",71015.997,0.33,455.054,530.896,259.381,317.159,,"Metallic Materials Properties Development and Standardization, January 2003","AMS-4122, AMS-4123, AMS-4186, AMS-4187, & AMS-QQ-A-225/9"
+"Cast Iron, ASTM A-48 class 20",79979.181,0.26,137.895,137.895,78.6,220.632,,,
+"Cast Iron, Ductile Grade 60-40-18",124105.626,0.26,275.79,413.685,157.2,393.001,,,
+HDPE (HD Polyethylene),172.369,0.4,22.063,22.063,12.576,12.576,,,
+"Ni-Al-Brnz, C63200 TQ50",2654.481,0.3,275.79,620.528,157.2,353.701,,,
+Nylon 6/6,1378.951,0.4,58.605,77.221,33.405,44.016,,,
+"Nylon 6/6, 30% Glass Fiber",15168.465,0.4,172.369,172.369,98.25,98.25,,,
+"Phenolic, Silica FM-2600",689.476,0.4,27.579,27.579,15.72,62.053,,,
+Polyethylene (UHMW),206842.71,0.4,21.222,37.232,12.097,21.222,,,
+SAE Grade 0-1,206842.71,0.29,248.211,413.685,141.48,235.801,,,
+SAE Grade 2,206842.71,0.29,393.001,510.212,224.011,290.821,,,
+SAE Grade 3,206842.71,0.29,524.002,689.476,298.681,393.001,,,
+SAE Grade 5-6,206842.71,0.29,634.318,827.371,361.561,471.601,,,
+SAE Grade 7,206842.71,0.29,792.897,917.003,451.951,522.692,,,
+SAE Grade 8,206842.71,0.29,896.318,1034.214,510.901,589.502,,,
+"Fastener, Alloy Steel, NAS",206842.71,0.29,1034.214,1172.109,589.502,668.102,,"FF-S-86, rE",
+"Fastener, A286 Steel, NAS",193053.196,0.29,827.371,1103.161,471.601,628.802,,"FF-S-86, rE",
+"Fastener, CRES, NAS",193053.196,0.29,179.264,482.633,102.18,275.101,,"FF-S-86, rE",
+"Stainless Steel, 304",193053.196,0.29,241.316,586.054,137.55,334.051,,"Castle Steel Catalog, 1984",
+"Stainless Steel, 316L",193053.196,0.29,206.843,517.107,117.9,294.751,,"Castle Steel Catalog, 1984",
+"Stainless Steel, 347",193053.196,0.29,275.79,620.528,157.2,353.701,,"Castle Steel Catalog, 1984",
+"Stainless Steel, 410",199947.953,0.29,275.79,517.107,157.2,294.751,,"Castle Steel Catalog, 1984",
+"Stainless Steel, 440C",199947.953,0.29,448.159,758.423,255.451,432.301,,"Castle Steel Catalog, 1984",
+"Stainless Steel, A286",193053.196,0.29,827.371,1103.161,471.601,628.802,,"FF-S-86, rE",
+"15-5PH, H1025",196500.574,0.29,999.74,1068.687,569.852,668.791,,"Metallic Materials Properties Development and Standardization, January 2003",AMS-5659
+"17Cr-4Ni, H1025",196500.574,0.3,999.74,1068.687,569.852,655.002,,"Metallic Materials Properties Development and Standardization, January 2003",AMS-5646
+"PH13-8Mo, H1025",206842.71,0.29,1206.582,1275.53,687.752,727.052,,"Metallic Materials Properties Development and Standardization, January 2003",AMS-5629
+"Steel, 1020 as rolled",206842.71,0.29,330.948,448.159,,255.451,,,
+"Steel, 4130 annealed",206842.71,0.29,361.975,560.199,,319.313,,,
+"Steel, 4130 quenched & tempered",199947.953,0.29,517.107,655.002,294.751,393.001,,"Metallic Materials Properties Development and Standardization, January 2003","AMS-6360, AMS-6373, AMS-6374, AMS-T-6736, AMS-S-18729"
+"Steel, 4340 quenched & tempered",199947.953,0.29,1496.162,1792.637,852.812,1075.582,,"Metallic Materials Properties Development and Standardization, January 2003",AMS-6414
+Ti 6Al-4V,110316.112,0.34,861.845,923.897,491.251,565.37,,"Metallic Materials Properties Development and Standardization, January 2003",AMS-4928

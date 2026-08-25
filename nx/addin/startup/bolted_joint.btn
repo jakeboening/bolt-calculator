@@ -1,0 +1,30 @@
+! BoltCalc button definitions (loaded from UGII_USER_DIR\startup)
+VERSION 120
+CREATE BUTTON_DEFINITIONS
+
+BUTTON BOLTCALC_CHECK
+LABEL Check Measurements
+TOOLBAR_LABEL Check
+RIBBON_LABEL Check
+MESSAGE Scan the work part for bolted-joint measurements (bj_* expressions, BJ_* attributes) and list anything missing with instructions.
+SYNONYMS bolted joint, bolt check, joint measurements, boltcalc
+BITMAP measure_distance
+ACTIONS $UGII_USER_DIR\application\bj_check.py
+
+BUTTON BOLTCALC_SOLVE
+LABEL Solve Joint
+TOOLBAR_LABEL Solve
+RIBBON_LABEL Solve
+MESSAGE Evaluate the bolted joint (margins, separation, feasibility) and store results on the assembly.
+SYNONYMS bolted joint solve, bolt margins, joint feasibility, preload
+BITMAP simulation
+ACTIONS $UGII_USER_DIR\application\bj_solve.py
+
+BUTTON BOLTCALC_CLEAR
+LABEL Clear Results
+TOOLBAR_LABEL Clear
+RIBBON_LABEL Clear
+MESSAGE Remove stored BoltCalc results (BJ_* attributes) from the work part.
+SYNONYMS bolted joint clear, remove bolt results
+BITMAP delete
+ACTIONS $UGII_USER_DIR\application\bj_clear.py
