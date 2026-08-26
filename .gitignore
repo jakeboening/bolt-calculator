@@ -18,6 +18,3 @@ env/
 
 # Large local artifacts (FEM sampling campaigns)
 samples/
-
-# Sibling project, published separately
-arp1833-calculator/
