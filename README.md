@@ -43,6 +43,45 @@ The journal entry point is `nx/boltcalc_journal.py`. It honors `BOLTCALC_HOME`
 
 ## Python package
 
+### Calling the browser calculator from a notebook
+
+`boltcalc-notebook` runs the browser's analytical `calculate` function in an embedded
+JavaScript runtime. It accepts dictionaries and works in ordinary Python as well as
+Marimo. Install the versioned wheel from the GitHub release.
+
+```bash
+python -m pip install "https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.0/boltcalc_notebook-0.2.0-py3-none-any.whl#sha256=9422280ef6840d232f9bccbe312f275cfa99d5b3cc38bf7b50e4ebc6cd9e97c5"
+```
+
+```python
+from boltcalc_notebook import calculate
+
+result = calculate({"q": 100})  # Pressure in MPa, with the other browser defaults.
+preload_n = result["loads"]["preloadInd"]
+bolt_load_n = result["loads"]["boltLoadInd"]
+```
+
+To replay a single browser case export, pass `exported["case"]["inputs"]`. To supply
+material data for one calculation, pass `materials=[...]` with the names and
+properties used by the [browser material table](js/data.js). A material row with
+an existing name overrides its supplied properties for that call.
+
+The result includes the effective inputs, the native calculator fields, and a
+`provenance` dictionary with the package and runtime versions, solver and case
+SHA-256 hashes, and custom material rows. Save the result as JSON with the design
+record. Fields the browser serializes as JSON `null` are Python `None`. The
+[v0.1.0 archive](https://github.com/jakeboening/bolt-calculator/releases/tag/v0.1.0)
+identifies the exact browser solver and material tables used by this notebook release.
+
+The [Marimo example](examples/bolt_notebook.py) pins the release wheel and its
+digest. Change the pressure slider to recalculate the bolt and clamp loads.
+
+```bash
+uvx --from marimo==0.26.1 marimo edit --sandbox examples/bolt_notebook.py
+```
+
+### Scientific Python package
+
 `src/boltcalc` is the scientific stack (analytical formulas, axisymmetric FEM,
 optional PyTorch surrogate). `src/boltcalc_contracts` is the stdlib-only schema
 layer shared with NX.

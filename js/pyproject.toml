@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boltcalc-notebook"
+version = "0.2.0"
+description = "Run the Bolt Calculator browser model from a Python notebook"
+requires-python = ">=3.11"
+dependencies = ["quickjs-ng==0.18.0.2"]
+
+[project.urls]
+Source = "https://github.com/jakeboening/bolt-calculator"
+
+[tool.setuptools]
+packages = ["boltcalc_notebook"]
+package-dir = {boltcalc_notebook = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+boltcalc_notebook = ["data.js", "materials.js", "calculator.js"]
