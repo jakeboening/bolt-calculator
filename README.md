@@ -9,7 +9,8 @@ repo; the web tool is the primary interface.
 Open `index.html` in a modern browser. No server is required.
 
 - Inputs: pressure, flange geometry, materials, friction, torque, washers
-- Outputs: preload, load factor, gapping, bolt stress, and thermal effects
+- Outputs: preload, load factor, gapping, bolt stress, thermal effects, and
+  thread shear
 - Cases can be saved in the browser, exported, and re-imported as JSON
 
 After editing sources under `js/`, `css/`, or `index.body.html`, rebuild the
@@ -50,7 +51,7 @@ JavaScript runtime. It accepts dictionaries and works in ordinary Python as well
 Marimo. Install the versioned wheel from the GitHub release.
 
 ```bash
-python -m pip install "https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.0/boltcalc_notebook-0.2.0-py3-none-any.whl#sha256=9422280ef6840d232f9bccbe312f275cfa99d5b3cc38bf7b50e4ebc6cd9e97c5"
+python -m pip install "https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.1/boltcalc_notebook-0.2.1-py3-none-any.whl#sha256=62ccf554f6915a32fde7dfc3f6db594773ed398cca318d16704d9034ee3283b0"
 ```
 
 ```python
@@ -69,9 +70,21 @@ an existing name overrides its supplied properties for that call.
 The result includes the effective inputs, the native calculator fields, and a
 `provenance` dictionary with the package and runtime versions, solver and case
 SHA-256 hashes, and custom material rows. Save the result as JSON with the design
-record. Fields the browser serializes as JSON `null` are Python `None`. The
-[v0.1.0 archive](https://github.com/jakeboening/bolt-calculator/releases/tag/v0.1.0)
-identifies the exact browser solver and material tables used by this notebook release.
+record. Fields the browser serializes as JSON `null` are Python `None`. Apart from
+thread shear, v0.2.1 gives the same results as the browser solver and material tables of the
+[v0.1.0 archive](https://github.com/jakeboening/bolt-calculator/releases/tag/v0.1.0).
+
+### Thread shear
+
+The thread shear areas come from the bolt thread (`dThd`, `pThd`). The solver looks the
+thread up in `BoltCalcData.THREADS` in `js/data.js`, generated from
+`src/boltcalc/data/threads_v1.csv`, and applies the Machinery's Handbook per-length areas of
+`src/boltcalc/analytical/threads.py`. A thread missing from the table uses its basic
+profile, and the result steps say so. A bolt carries the external thread and the housing
+the internal one. With **B-nut (hollow)**, the nut is the internally threaded member and
+the housing carries the external thread. Before v0.2.1 every thread used the areas of
+M1.6×0.35, so thread shear stresses from v0.1.0 and v0.2.0 are too high for any larger
+thread: 13 to 16 times for M16×1.5 to M18×1.5.
 
 The [Marimo example](examples/bolt_notebook.py) pins the release wheel and its
 digest. Change the pressure slider to recalculate the bolt and clamp loads.

@@ -45,7 +45,7 @@ def same_values(actual, expected):
 def test_browser_parity(inputs):
     expected = subprocess.run(
         ["node", "--input-type=module", "-e", NODE_REFERENCE], cwd=ROOT, input=json.dumps(inputs),
-        text=True, capture_output=True, check=True,
+        text=True, encoding="utf-8", capture_output=True, check=True,
     )
     actual = calculate(inputs)
     del actual["provenance"]

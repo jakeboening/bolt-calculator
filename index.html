@@ -968,6 +968,117 @@ const DEFAULT_METADATA = {
   title: "Bolted joint analysis",
 };
 
+// Thread limits for the thread-shear areas, generated from src/boltcalc/data/threads_v1.csv
+// (rows with data_quality "ok"). d and pitch in mm; Dsmin/Esmin are the minimum major and
+// pitch diameters of the external thread, Knmax/Enmax the maximum minor and pitch diameters
+// of the internal thread. tests/unit/test_browser_thread_shear.py keeps the two in step.
+const THREADS = [
+  { designation: "#1-64 UNC", fit: "2A/2B", d: 1.8542, pitch: 0.396875, Dsmin: 1.74244, Esmin: 1.53162, Knmax: 1.58242, Enmax: 1.64592 },
+  { designation: "#2-56 UNC", fit: "2A/2B", d: 2.1844, pitch: 0.453571, Dsmin: 2.06502, Esmin: 1.82118, Knmax: 1.87198, Enmax: 1.96088 },
+  { designation: "#4-40 UNC", fit: "2A/2B", d: 2.8448, pitch: 0.635, Dsmin: 2.69494, Esmin: 2.3495, Knmax: 2.38506, Enmax: 2.51714 },
+  { designation: "#5-40 UNC", fit: "2A/2B", d: 3.175, pitch: 0.635, Dsmin: 3.02514, Esmin: 2.67716, Knmax: 2.69748, Enmax: 2.84734 },
+  { designation: "#6-32 UNC", fit: "2A/2B", d: 3.5052, pitch: 0.79375, Dsmin: 3.33248, Esmin: 2.89814, Knmax: 2.8956, Enmax: 3.08356 },
+  { designation: "#8-32 UNC", fit: "2A/2B", d: 4.1656, pitch: 0.79375, Dsmin: 3.99034, Esmin: 3.55346, Knmax: 3.5306, Enmax: 3.7465 },
+  { designation: "#10-24 UNC", fit: "2A/2B", d: 4.826, pitch: 1.058333, Dsmin: 4.61772, Esmin: 4.02844, Knmax: 3.9624, Enmax: 4.24688 },
+  { designation: "#12-24 UNC", fit: "2A/2B", d: 5.4864, pitch: 1.058333, Dsmin: 5.27812, Esmin: 4.6863, Knmax: 4.5974, Enmax: 4.90982 },
+  { designation: "1/4-20 UNC", fit: "2A/2B", d: 6.35, pitch: 1.27, Dsmin: 6.11632, Esmin: 5.40258, Knmax: 5.2578, Enmax: 5.64896 },
+  { designation: "5/16-18 UNC", fit: "2A/2B", d: 7.9375, pitch: 1.411111, Dsmin: 7.68604, Esmin: 6.88848, Knmax: 6.731, Enmax: 7.15518 },
+  { designation: "3/8-16 UNC", fit: "2A/2B", d: 9.525, pitch: 1.5875, Dsmin: 9.25322, Esmin: 8.34898, Knmax: 8.1534, Enmax: 8.63854 },
+  { designation: "7/16-14 UNC", fit: "2A/2B", d: 11.1125, pitch: 1.814286, Dsmin: 10.81532, Esmin: 9.779, Knmax: 9.5504, Enmax: 10.08888 },
+  { designation: "1/2-13 UNC", fit: "2A/2B", d: 12.7, pitch: 1.953846, Dsmin: 12.38504, Esmin: 11.2649, Knmax: 11.0236, Enmax: 11.5951 },
+  { designation: "9/16-12 UNC", fit: "2A/2B", d: 14.2875, pitch: 2.116667, Dsmin: 13.9573, Esmin: 12.74064, Knmax: 12.446, Enmax: 13.08608 },
+  { designation: "5/8-11 UNC", fit: "2A/2B", d: 15.875, pitch: 2.309091, Dsmin: 15.52702, Esmin: 14.19606, Knmax: 13.8684, Enmax: 14.55928 },
+  { designation: "3/4-10 UNC", fit: "2A/2B", d: 19.05, pitch: 2.54, Dsmin: 18.67662, Esmin: 17.20342, Knmax: 16.8402, Enmax: 17.59458 },
+  { designation: "7/8-9 UNC", fit: "2A/2B", d: 22.225, pitch: 2.822222, Dsmin: 21.82368, Esmin: 20.18284, Knmax: 19.7612, Enmax: 20.5994 },
+  { designation: "1-8 UNC", fit: "2A/2B", d: 25.4, pitch: 3.175, Dsmin: 24.9682, Esmin: 23.114, Knmax: 22.606, Enmax: 23.56104 },
+  { designation: "1 1/8-7 UNC", fit: "2A/2B", d: 28.575, pitch: 3.628571, Dsmin: 28.10256, Esmin: 25.97912, Knmax: 25.3492, Enmax: 26.45664 },
+  { designation: "1 1/4-7 UNC", fit: "2A/2B", d: 31.75, pitch: 3.628571, Dsmin: 31.27756, Esmin: 29.14904, Knmax: 28.5242, Enmax: 29.63672 },
+  { designation: "1 3/8-6 UNC", fit: "2A/2B", d: 34.925, pitch: 4.233333, Dsmin: 34.40176, Esmin: 31.91002, Knmax: 31.115, Enmax: 32.43834 },
+  { designation: "1 1/2-6 UNC", fit: "2A/2B", d: 38.1, pitch: 4.233333, Dsmin: 37.57676, Esmin: 35.08248, Knmax: 35.34918, Enmax: 35.61588 },
+  { designation: "#0-80 UNF", fit: "2A/2B", d: 1.524, pitch: 0.3175, Dsmin: 1.43002, Esmin: 1.25984, Knmax: 1.30556, Enmax: 1.37668 },
+  { designation: "#1-72 UNF", fit: "2A/2B", d: 1.8542, pitch: 0.352778, Dsmin: 1.75006, Esmin: 1.5621, Knmax: 1.6129, Enmax: 1.6891 },
+  { designation: "#2-64 UNF", fit: "2A/2B", d: 2.1844, pitch: 0.396875, Dsmin: 2.07264, Esmin: 1.86182, Knmax: 1.91262, Enmax: 1.99644 },
+  { designation: "#3-56 UNF", fit: "2A/2B", d: 2.5146, pitch: 0.453571, Dsmin: 2.39268, Esmin: 2.1463, Knmax: 2.1971, Enmax: 2.29108 },
+  { designation: "#4-48 UNF", fit: "2A/2B", d: 2.8448, pitch: 0.529167, Dsmin: 2.71272, Esmin: 2.42316, Knmax: 2.45872, Enmax: 2.58064 },
+  { designation: "#5-44 UNF", fit: "2A/2B", d: 3.175, pitch: 0.577273, Dsmin: 3.0353, Esmin: 2.7178, Knmax: 2.74066, Enmax: 2.88036 },
+  { designation: "#6-40 UNF", fit: "2A/2B", d: 3.5052, pitch: 0.635, Dsmin: 3.35534, Esmin: 3.00736, Knmax: 3.0226, Enmax: 3.18008 },
+  { designation: "#8-36 UNF", fit: "2A/2B", d: 4.1656, pitch: 0.705556, Dsmin: 4.00558, Esmin: 3.61696, Knmax: 3.6068, Enmax: 3.79984 },
+  { designation: "#10-32 UNF", fit: "2A/2B", d: 4.826, pitch: 0.79375, Dsmin: 4.65074, Esmin: 4.21132, Knmax: 4.1656, Enmax: 4.40944 },
+  { designation: "#12-28 UNF", fit: "2A/2B", d: 5.4864, pitch: 0.907143, Dsmin: 5.2959, Esmin: 4.79044, Knmax: 4.7244, Enmax: 5.0038 },
+  { designation: "1/4-28 UNF", fit: "2A/2B", d: 6.35, pitch: 0.907143, Dsmin: 6.1595, Esmin: 5.6515, Knmax: 5.588, Enmax: 5.86994 },
+  { designation: "5/16-24 UNF", fit: "2A/2B", d: 7.9375, pitch: 1.058333, Dsmin: 7.72668, Esmin: 7.12724, Knmax: 7.0358, Enmax: 7.37108 },
+  { designation: "3/8-24 UNF", fit: "2A/2B", d: 9.525, pitch: 1.058333, Dsmin: 9.31418, Esmin: 8.7122, Knmax: 8.636, Enmax: 8.96112 },
+  { designation: "7/16-20 UNF", fit: "2A/2B", d: 11.1125, pitch: 1.27, Dsmin: 10.87374, Esmin: 10.1473, Knmax: 10.033, Enmax: 10.42416 },
+  { designation: "1/2-20 UNF", fit: "2A/2B", d: 12.7, pitch: 1.27, Dsmin: 12.46124, Esmin: 11.73226, Knmax: 11.6078, Enmax: 12.01674 },
+  { designation: "5/8-18 UNF", fit: "2A/2B", d: 15.875, pitch: 1.411111, Dsmin: 15.61846, Esmin: 14.80312, Knmax: 14.6812, Enmax: 15.11046 },
+  { designation: "3/4-16 UNF", fit: "2A/2B", d: 19.05, pitch: 1.5875, Dsmin: 18.77314, Esmin: 17.85366, Knmax: 17.6784, Enmax: 18.18386 },
+  { designation: "7/8-14 UNF", fit: "2A/2B", d: 22.225, pitch: 1.814286, Dsmin: 21.92274, Esmin: 20.86864, Knmax: 20.6756, Enmax: 21.22424 },
+  { designation: "1-12 UNF", fit: "2A/2B", d: 25.4, pitch: 2.116667, Dsmin: 25.06472, Esmin: 23.83028, Knmax: 23.5712, Enmax: 24.2189 },
+  { designation: "1 1/8-12 UNF", fit: "2A/2B", d: 28.575, pitch: 2.116667, Dsmin: 28.23972, Esmin: 27.00274, Knmax: 26.7462, Enmax: 27.39898 },
+  { designation: "1 1/4-12 UNF", fit: "2A/2B", d: 31.75, pitch: 2.116667, Dsmin: 31.41472, Esmin: 30.17266, Knmax: 29.9212, Enmax: 30.57906 },
+  { designation: "1 3/8-12 UNF", fit: "2A/2B", d: 34.925, pitch: 2.116667, Dsmin: 34.58718, Esmin: 33.34258, Knmax: 33.0962, Enmax: 33.75914 },
+  { designation: "1 1/2-12 UNF", fit: "2A/2B", d: 38.1, pitch: 2.116667, Dsmin: 37.76218, Esmin: 36.51504, Knmax: 36.2712, Enmax: 36.93668 },
+  { designation: "3/4-20 UNEF", fit: "2A/2B", d: 19.05, pitch: 1.27, Dsmin: 18.81124, Esmin: 18.07972, Knmax: 17.9578, Enmax: 18.36928 },
+  { designation: "7/8-32 UN", fit: "2A/2B", d: 22.225, pitch: 0.79375, Dsmin: 22.19706, Esmin: 21.59, Knmax: 21.5646, Enmax: 21.82876 },
+  { designation: "1 5/8-14 UN", fit: "2A/2B", d: 41.275, pitch: 1.814286, Dsmin: 40.9702, Esmin: 39.91356, Knmax: 39.7256, Enmax: 40.27932 },
+  { designation: "1 3/4-6 UN", fit: "2A/2B", d: 44.45, pitch: 4.233333, Dsmin: 43.92422, Esmin: 41.42486, Knmax: 40.64, Enmax: 41.9735 },
+  { designation: "1 3/4-8 UN", fit: "2A/2B", d: 44.45, pitch: 3.175, Dsmin: 44.01058, Esmin: 42.1386, Knmax: 41.656, Enmax: 42.63644 },
+  { designation: "1 3/4-12 UN", fit: "2A/2B", d: 44.45, pitch: 2.116667, Dsmin: 44.11472, Esmin: 42.87774, Knmax: 42.6212, Enmax: 43.27398 },
+  { designation: "1 3/4-16 UN", fit: "2A/2B", d: 44.45, pitch: 1.5875, Dsmin: 44.1706, Esmin: 43.2435, Knmax: 43.0784, Enmax: 43.59402 },
+  { designation: "1 3/4-20 UN", fit: "2A/2B", d: 44.45, pitch: 1.27, Dsmin: 44.20616, Esmin: 43.46448, Knmax: 43.3578, Enmax: 43.78452 },
+  { designation: "1 7/8-16 UN", fit: "2A/2B", d: 47.625, pitch: 1.5875, Dsmin: 47.3456, Esmin: 46.4185, Knmax: 46.2534, Enmax: 46.76902 },
+  { designation: "2-16 UN", fit: "2A/2B", d: 50.8, pitch: 1.5875, Dsmin: 50.5206, Esmin: 49.59096, Knmax: 49.4284, Enmax: 49.94656 },
+  { designation: "2-20 UN", fit: "2A/2B", d: 50.8, pitch: 1.27, Dsmin: 50.55616, Esmin: 49.81194, Knmax: 49.7078, Enmax: 50.13706 },
+  { designation: "2 1/8-16 UN", fit: "2A/2B", d: 53.975, pitch: 1.5875, Dsmin: 53.6956, Esmin: 52.76596, Knmax: 52.6034, Enmax: 53.12156 },
+  { designation: "2 1/4-12 UN", fit: "2A/2B", d: 57.15, pitch: 2.116667, Dsmin: 56.81472, Esmin: 55.5752, Knmax: 55.3212, Enmax: 55.97652 },
+  { designation: "2 1/4-16 UN", fit: "2A/2B", d: 57.15, pitch: 1.5875, Dsmin: 56.8706, Esmin: 55.94096, Knmax: 55.7784, Enmax: 56.29656 },
+  { designation: "2 3/8-12 UN", fit: "2A/2B", d: 60.325, pitch: 2.116667, Dsmin: 59.98718, Esmin: 58.74512, Knmax: 58.4962, Enmax: 59.1566 },
+  { designation: "2 3/8-16 UN", fit: "2A/2B", d: 60.325, pitch: 1.5875, Dsmin: 60.04306, Esmin: 59.11088, Knmax: 58.9534, Enmax: 59.47664 },
+  { designation: "2 1/2-12 UN", fit: "2A/2B", d: 63.5, pitch: 2.116667, Dsmin: 63.16218, Esmin: 61.92012, Knmax: 61.6712, Enmax: 62.3316 },
+  { designation: "2 1/2-16 UN", fit: "2A/2B", d: 63.5, pitch: 1.5875, Dsmin: 62.20206, Esmin: 62.28588, Knmax: 62.1284, Enmax: 62.65164 },
+  { designation: "2 3/4-16 UN", fit: "2A/2B", d: 69.85, pitch: 1.5875, Dsmin: 69.56806, Esmin: 68.63588, Knmax: 68.4784, Enmax: 69.00164 },
+  { designation: "2 3/4-20 UN", fit: "2A/2B", d: 69.85, pitch: 1.27, Dsmin: 69.60616, Esmin: 68.85686, Knmax: 68.7578, Enmax: 69.19214 },
+  { designation: "3-16 UN", fit: "2A/2B", d: 76.2, pitch: 1.5875, Dsmin: 75.91806, Esmin: 74.98334, Knmax: 74.8284, Enmax: 75.35418 },
+  { designation: "3-20 UN", fit: "2A/2B", d: 76.2, pitch: 1.27, Dsmin: 75.95362, Esmin: 75.20178, Knmax: 75.1078, Enmax: 75.54722 },
+  { designation: "M1.6x0.35", fit: "6g", d: 1.6, pitch: 0.35, Dsmin: 1.496, Esmin: 1.291, Knmax: 1.321, Enmax: 1.458 },
+  { designation: "M2x0.4", fit: "6g", d: 2, pitch: 0.4, Dsmin: 1.886, Esmin: 1.548, Knmax: 1.679, Enmax: 1.83 },
+  { designation: "M2.5x0.45", fit: "6g", d: 2.5, pitch: 0.45, Dsmin: 2.38, Esmin: 2.117, Knmax: 2.138, Enmax: 2.303 },
+  { designation: "M3x0.5", fit: "6g", d: 3, pitch: 0.5, Dsmin: 2.874, Esmin: 2.58, Knmax: 2.599, Enmax: 2.775 },
+  { designation: "M3.5x0.6", fit: "6g", d: 3.5, pitch: 0.6, Dsmin: 3.354, Esmin: 3.004, Knmax: 3.01, Enmax: 3.222 },
+  { designation: "M4x0.7", fit: "6g", d: 4, pitch: 0.7, Dsmin: 3.838, Esmin: 3.433, Knmax: 3.422, Enmax: 3.663 },
+  { designation: "M5x0.8", fit: "6g", d: 5, pitch: 0.8, Dsmin: 4.826, Esmin: 4.361, Knmax: 4.334, Enmax: 4.605 },
+  { designation: "M6x1", fit: "6g", d: 6, pitch: 1, Dsmin: 5.794, Esmin: 5.212, Knmax: 5.153, Enmax: 5.5 },
+  { designation: "M8x1.25", fit: "6g", d: 8, pitch: 1.25, Dsmin: 7.76, Esmin: 7.042, Knmax: 6.912, Enmax: 7.348 },
+  { designation: "M8x1", fit: "6g", d: 8, pitch: 1, Dsmin: 7.794, Esmin: 7.212, Knmax: 7.153, Enmax: 7.5 },
+  { designation: "M10x1.5", fit: "6g", d: 10, pitch: 1.5, Dsmin: 9.732, Esmin: 8.862, Knmax: 8.676, Enmax: 9.206 },
+  { designation: "M10x1.25", fit: "6g", d: 10, pitch: 1.25, Dsmin: 9.76, Esmin: 9.042, Knmax: 8.912, Enmax: 9.348 },
+  { designation: "M10x0.75", fit: "6g", d: 10, pitch: 0.75, Dsmin: 9.838, Esmin: 9.391, Knmax: 9.378, Enmax: 9.645 },
+  { designation: "M12x1.75", fit: "6g", d: 12, pitch: 1.75, Dsmin: 11.701, Esmin: 10.679, Knmax: 10.441, Enmax: 11.063 },
+  { designation: "M12x1.5", fit: "6g", d: 12, pitch: 1.5, Dsmin: 11.732, Esmin: 10.854, Knmax: 10.676, Enmax: 11.216 },
+  { designation: "M12x1.25", fit: "6g", d: 12, pitch: 1.25, Dsmin: 11.76, Esmin: 11.028, Knmax: 10.912, Enmax: 11.368 },
+  { designation: "M12x1", fit: "6g", d: 12, pitch: 1, Dsmin: 11.794, Esmin: 11.206, Knmax: 11.153, Enmax: 11.51 },
+  { designation: "M14x2", fit: "6g", d: 14, pitch: 2, Dsmin: 13.682, Esmin: 12.503, Knmax: 12.21, Enmax: 12.913 },
+  { designation: "M14x1.5", fit: "6g", d: 14, pitch: 1.5, Dsmin: 13.732, Esmin: 12.854, Knmax: 12.676, Enmax: 13.216 },
+  { designation: "M15x1", fit: "6g", d: 15, pitch: 1, Dsmin: 14.794, Esmin: 14.206, Knmax: 14.153, Enmax: 14.51 },
+  { designation: "M16x2", fit: "6g", d: 16, pitch: 2, Dsmin: 15.682, Esmin: 14.503, Knmax: 14.21, Enmax: 14.913 },
+  { designation: "M16x1.5", fit: "6g", d: 16, pitch: 1.5, Dsmin: 15.732, Esmin: 14.854, Knmax: 14.676, Enmax: 15.216 },
+  { designation: "M17x1", fit: "6g", d: 17, pitch: 1, Dsmin: 16.794, Esmin: 16.206, Knmax: 16.153, Enmax: 16.51 },
+  { designation: "M18x1.5", fit: "6g", d: 18, pitch: 1.5, Dsmin: 17.732, Esmin: 16.854, Knmax: 16.676, Enmax: 17.216 },
+  { designation: "M20x2.5", fit: "6g", d: 20, pitch: 2.5, Dsmin: 19.623, Esmin: 18.164, Knmax: 17.744, Enmax: 18.6 },
+  { designation: "M20x1.5", fit: "6g", d: 20, pitch: 1.5, Dsmin: 19.732, Esmin: 18.854, Knmax: 18.676, Enmax: 19.216 },
+  { designation: "M20x1", fit: "6g", d: 20, pitch: 1, Dsmin: 19.794, Esmin: 19.206, Knmax: 19.153, Enmax: 19.51 },
+  { designation: "M22x2.5", fit: "6g", d: 22, pitch: 2.5, Dsmin: 21.623, Esmin: 20.164, Knmax: 19.744, Enmax: 20.6 },
+  { designation: "M22x1.5", fit: "6g", d: 22, pitch: 1.5, Dsmin: 21.732, Esmin: 20.854, Knmax: 20.676, Enmax: 21.216 },
+  { designation: "M24x3", fit: "6g", d: 24, pitch: 3, Dsmin: 23.577, Esmin: 21.803, Knmax: 21.252, Enmax: 22.316 },
+  { designation: "M24x2", fit: "6g", d: 24, pitch: 2, Dsmin: 23.682, Esmin: 22.493, Knmax: 22.21, Enmax: 22.925 },
+  { designation: "M25x1.5", fit: "6g", d: 25, pitch: 1.5, Dsmin: 24.732, Esmin: 23.844, Knmax: 23.676, Enmax: 24.226 },
+  { designation: "M27x3", fit: "6g", d: 26.684825, pitch: 3, Dsmin: 26.577, Esmin: 24.803, Knmax: 24.252, Enmax: 25.316 },
+  { designation: "M27x2", fit: "6g", d: 27, pitch: 2, Dsmin: 26.682, Esmin: 25.493, Knmax: 25.21, Enmax: 25.925 },
+  { designation: "M30x3.5", fit: "6g", d: 30, pitch: 3.5, Dsmin: 29.522, Esmin: 27.462, Knmax: 26.771, Enmax: 28.007 },
+  { designation: "M30x2", fit: "6g", d: 30, pitch: 2, Dsmin: 29.682, Esmin: 28.493, Knmax: 28.21, Enmax: 28.925 },
+  { designation: "M30x1.5", fit: "6g", d: 30, pitch: 1.5, Dsmin: 29.732, Esmin: 28.844, Knmax: 28.676, Enmax: 29.226 },
+];
+
 const MATERIAL_NAMES = MATERIALS.map((entry) => entry.name);
 const FRICTION_NAMES = FRICTION_SURFACES.map((entry) => entry.name);
 
@@ -1009,6 +1120,7 @@ const DEFAULT_INPUTS = {
 
 window.BoltCalcData = {
   MATERIALS,
+  THREADS,
   FRICTION_SURFACES,
   MATERIAL_NAMES,
   FRICTION_NAMES,
@@ -1317,6 +1429,41 @@ function resolveTensileArea(inputs) {
     standardFormula,
     source: bnutValid ? "bnut" : "standard",
     formula: standardFormula,
+  };
+}
+
+const THREAD_SHEAR_AREA_FORMULA = {
+  external: "π·Kn,max/Pthd·(Pthd/2+0.57735·(Es,min−Kn,max))×Lb,th",
+  internal: "π·Ds,min/Pthd·(Pthd/2+0.57735·(Ds,min−En,max))×Lb,th",
+};
+
+function formatThreadLimit(value) {
+  return Number(value).toFixed(3);
+}
+
+function findThreadRow(dThd, pThd) {
+  const table = (window.BoltCalcData && window.BoltCalcData.THREADS) || [];
+  return table.find((row) => Math.abs(row.d - dThd) <= 0.005 && Math.abs(row.pitch - pThd) <= 0.005) || null;
+}
+
+// Thread shear areas per mm of engagement, Machinery's Handbook 24th ed. pp. 1324-1325
+// (the forms of src/boltcalc/analytical/threads.py), with n = 1/Pthd threads per mm:
+//   external thread  As' = π·n·Kn,max·(1/(2n) + 0.57735·(Es,min − Kn,max))
+//   internal thread  An' = π·n·Ds,min·(1/(2n) + 0.57735·(Ds,min − En,max))
+// The limits come from BoltCalcData.THREADS; a thread that is not in the table uses its
+// basic profile (no tolerances), which gives larger areas than any tolerance class.
+function threadShearAreasPerMm(dThd, pThd) {
+  const row = findThreadRow(dThd, pThd);
+  const d2Basic = dThd - 0.649519 * pThd;
+  const limits = row
+    ? { Dsmin: row.Dsmin, Esmin: row.Esmin, Knmax: row.Knmax, Enmax: row.Enmax }
+    : { Dsmin: dThd, Esmin: d2Basic, Knmax: dThd - 1.082532 * pThd, Enmax: d2Basic };
+  const n = 1 / pThd;
+  return {
+    external: PI * n * limits.Knmax * (1 / (2 * n) + 0.57735 * (limits.Esmin - limits.Knmax)),
+    internal: PI * n * limits.Dsmin * (1 / (2 * n) + 0.57735 * (limits.Dsmin - limits.Enmax)),
+    limits,
+    source: row ? `${row.designation} ${row.fit}` : "basic profile (thread not in table)",
   };
 }
 
@@ -1721,8 +1868,13 @@ function calculate(inputs) {
     heatedMin = heatedLoads(roomTempMin, thermal.stressReduction, tensileArea, stiffness.cFlange, inputs.nBolts);
   }
 
-  const aplBoltThread = 0.0736081941961171 * 25.4;
-  const aplHousingThread = 0.104114710336596 * 25.4;
+  // A bolt carries the external thread and the housing the internal one; a B-nut is the
+  // internally threaded member, so the roles swap.
+  const threadAreas = threadShearAreasPerMm(inputs.dThd, inputs.pThd);
+  const boltThread = inputs.boltType === "bnut" ? "internal" : "external";
+  const housingThread = boltThread === "internal" ? "external" : "internal";
+  const aplBoltThread = threadAreas[boltThread];
+  const aplHousingThread = threadAreas[housingThread];
   const shearAreaBolt = aplBoltThread * inputs.lHousingThread;
   const shearAreaHousing = aplHousingThread * inputs.lHousingThread;
 
@@ -1732,6 +1884,10 @@ function calculate(inputs) {
 
   const threadShear = {
     lHousingThread: inputs.lHousingThread,
+    threadSource: threadAreas.source,
+    threadLimits: threadAreas.limits,
+    boltThread,
+    housingThread,
     aplBoltThread,
     aplHousingThread,
     shearAreaBolt,
@@ -1881,6 +2037,27 @@ function calculate(inputs) {
       value: heated.flangeLoadTotalHeated,
       units: "N",
       formula: "Fc−Cf×Δσt,ind,th×At×Nbolts",
+    },
+    {
+      label: "Thread limits for shear areas",
+      symbol: "",
+      value: threadShear.threadSource,
+      units: "mm",
+      formula: `Ds,min ${formatThreadLimit(threadShear.threadLimits.Dsmin)}, Es,min ${formatThreadLimit(threadShear.threadLimits.Esmin)}, Kn,max ${formatThreadLimit(threadShear.threadLimits.Knmax)}, En,max ${formatThreadLimit(threadShear.threadLimits.Enmax)}`,
+    },
+    {
+      label: `Thread shear area, bolt (${threadShear.boltThread} thread)`,
+      symbol: "Ab,s,th",
+      value: threadShear.shearAreaBolt,
+      units: "mm²",
+      formula: THREAD_SHEAR_AREA_FORMULA[threadShear.boltThread],
+    },
+    {
+      label: `Thread shear area, housing (${threadShear.housingThread} thread)`,
+      symbol: "Ah,s,th",
+      value: threadShear.shearAreaHousing,
+      units: "mm²",
+      formula: THREAD_SHEAR_AREA_FORMULA[threadShear.housingThread],
     },
     { label: "Shear stress, bolt, pressurized", symbol: "τb,pre", value: threadShear.boltPreload, units: "MPa", formula: "Fb,ind/Ab,s,th" },
     { label: "Shear stress, housing, pressurized", symbol: "τh,pre", value: threadShear.housingPreload, units: "MPa", formula: "Fb,ind/Ah,s,th" },

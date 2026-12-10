@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "boltcalc-notebook"
-version = "0.2.0"
+version = "0.2.1"
 description = "Run the Bolt Calculator browser model from a Python notebook"
 requires-python = ">=3.11"
 dependencies = ["quickjs-ng==0.18.0.2"]

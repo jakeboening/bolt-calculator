@@ -224,6 +224,41 @@ function resolveTensileArea(inputs) {
   };
 }
 
+const THREAD_SHEAR_AREA_FORMULA = {
+  external: "π·Kn,max/Pthd·(Pthd/2+0.57735·(Es,min−Kn,max))×Lb,th",
+  internal: "π·Ds,min/Pthd·(Pthd/2+0.57735·(Ds,min−En,max))×Lb,th",
+};
+
+function formatThreadLimit(value) {
+  return Number(value).toFixed(3);
+}
+
+function findThreadRow(dThd, pThd) {
+  const table = (window.BoltCalcData && window.BoltCalcData.THREADS) || [];
+  return table.find((row) => Math.abs(row.d - dThd) <= 0.005 && Math.abs(row.pitch - pThd) <= 0.005) || null;
+}
+
+// Thread shear areas per mm of engagement, Machinery's Handbook 24th ed. pp. 1324-1325
+// (the forms of src/boltcalc/analytical/threads.py), with n = 1/Pthd threads per mm:
+//   external thread  As' = π·n·Kn,max·(1/(2n) + 0.57735·(Es,min − Kn,max))
+//   internal thread  An' = π·n·Ds,min·(1/(2n) + 0.57735·(Ds,min − En,max))
+// The limits come from BoltCalcData.THREADS; a thread that is not in the table uses its
+// basic profile (no tolerances), which gives larger areas than any tolerance class.
+function threadShearAreasPerMm(dThd, pThd) {
+  const row = findThreadRow(dThd, pThd);
+  const d2Basic = dThd - 0.649519 * pThd;
+  const limits = row
+    ? { Dsmin: row.Dsmin, Esmin: row.Esmin, Knmax: row.Knmax, Enmax: row.Enmax }
+    : { Dsmin: dThd, Esmin: d2Basic, Knmax: dThd - 1.082532 * pThd, Enmax: d2Basic };
+  const n = 1 / pThd;
+  return {
+    external: PI * n * limits.Knmax * (1 / (2 * n) + 0.57735 * (limits.Esmin - limits.Knmax)),
+    internal: PI * n * limits.Dsmin * (1 / (2 * n) + 0.57735 * (limits.Dsmin - limits.Enmax)),
+    limits,
+    source: row ? `${row.designation} ${row.fit}` : "basic profile (thread not in table)",
+  };
+}
+
 function torqueCoefficient(pThd, muThread, d2, betaDeg, muHead, dHead) {
   return pThd / (2 * PI) + (muThread * d2) / 2 / Math.cos(betaDeg * DEG) + (muHead * dHead) / 2;
 }
@@ -625,8 +660,13 @@ function calculate(inputs) {
     heatedMin = heatedLoads(roomTempMin, thermal.stressReduction, tensileArea, stiffness.cFlange, inputs.nBolts);
   }
 
-  const aplBoltThread = 0.0736081941961171 * 25.4;
-  const aplHousingThread = 0.104114710336596 * 25.4;
+  // A bolt carries the external thread and the housing the internal one; a B-nut is the
+  // internally threaded member, so the roles swap.
+  const threadAreas = threadShearAreasPerMm(inputs.dThd, inputs.pThd);
+  const boltThread = inputs.boltType === "bnut" ? "internal" : "external";
+  const housingThread = boltThread === "internal" ? "external" : "internal";
+  const aplBoltThread = threadAreas[boltThread];
+  const aplHousingThread = threadAreas[housingThread];
   const shearAreaBolt = aplBoltThread * inputs.lHousingThread;
   const shearAreaHousing = aplHousingThread * inputs.lHousingThread;
 
@@ -636,6 +676,10 @@ function calculate(inputs) {
 
   const threadShear = {
     lHousingThread: inputs.lHousingThread,
+    threadSource: threadAreas.source,
+    threadLimits: threadAreas.limits,
+    boltThread,
+    housingThread,
     aplBoltThread,
     aplHousingThread,
     shearAreaBolt,
@@ -785,6 +829,27 @@ function calculate(inputs) {
       value: heated.flangeLoadTotalHeated,
       units: "N",
       formula: "Fc−Cf×Δσt,ind,th×At×Nbolts",
+    },
+    {
+      label: "Thread limits for shear areas",
+      symbol: "",
+      value: threadShear.threadSource,
+      units: "mm",
+      formula: `Ds,min ${formatThreadLimit(threadShear.threadLimits.Dsmin)}, Es,min ${formatThreadLimit(threadShear.threadLimits.Esmin)}, Kn,max ${formatThreadLimit(threadShear.threadLimits.Knmax)}, En,max ${formatThreadLimit(threadShear.threadLimits.Enmax)}`,
+    },
+    {
+      label: `Thread shear area, bolt (${threadShear.boltThread} thread)`,
+      symbol: "Ab,s,th",
+      value: threadShear.shearAreaBolt,
+      units: "mm²",
+      formula: THREAD_SHEAR_AREA_FORMULA[threadShear.boltThread],
+    },
+    {
+      label: `Thread shear area, housing (${threadShear.housingThread} thread)`,
+      symbol: "Ah,s,th",
+      value: threadShear.shearAreaHousing,
+      units: "mm²",
+      formula: THREAD_SHEAR_AREA_FORMULA[threadShear.housingThread],
     },
     { label: "Shear stress, bolt, pressurized", symbol: "τb,pre", value: threadShear.boltPreload, units: "MPa", formula: "Fb,ind/Ab,s,th" },
     { label: "Shear stress, housing, pressurized", symbol: "τh,pre", value: threadShear.housingPreload, units: "MPa", formula: "Fb,ind/Ah,s,th" },
