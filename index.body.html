@@ -37,7 +37,14 @@
           <p id="case-status" class="case-status" aria-live="polite"></p>
         </div>
       </div>
-      <button type="button" id="reset-button" class="secondary-button">Reset defaults</button>
+      <div class="header-actions">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button type="button" id="reset-button" class="secondary-button">Reset defaults</button>
+      </div>
     </header>
 
     <main class="layout">

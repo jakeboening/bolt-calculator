@@ -1,21 +1,71 @@
+/* Colors, fonts and shadows follow marimo (0.26) so the calculator looks at home next to a
+   marimo notebook. Light is the default; html[data-theme="dark"] switches to marimo's dark
+   palette. js/theme.js sets data-theme from the System / Light / Dark selector. */
 :root {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --primary: #0880ea;
+  --primary-foreground: #f8fafc;
+  --accent: #edf6ff;
+  --accent-foreground: #0b68cb;
+  --border: #e2e8f0;
+  --cell-border: #e8e8e8;
+  --input: #a3a3a3;
+  --outline-border: #cbd5e1;
+  --ring: #94a3b8;
+  --link: #0b68cb;
+  --surface-subtle: #f9f9f9;
+  --surface-hover: #f0f0f0;
+  --base-shadow: #d9d9d966;
+  --base-shadow-darker: #80808066;
+  --shadow-edge: #80808033;
+  --danger: #ce2c31;
+  --danger-solid: #e5484d;
+  --danger-bg: #fff7f7;
+  --danger-border: #fdbdbe;
+  --warn-text: #ab6400;
+  --warn-bg: #fefbe9;
+  --warn-border: #f3d673;
+  --text-font: "PT Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --heading-font: "Lora", Georgia, "Times New Roman", serif;
+  --monospace-font: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --radius: 8px;
+  --shadow-xs-solid: 1px 1px 0 0 var(--base-shadow-darker), 0 0 2px 0 var(--shadow-edge);
+  --shadow-sm-solid: 2px 2px 0 0 var(--base-shadow-darker), 0 0 2px 0 var(--shadow-edge);
+  --shadow-md-solid: 4px 4px 0 0 var(--base-shadow-darker), 0 0 2px 0 #99999980;
+  --shadow-xs: 1px 1px 2px 0 var(--base-shadow), 0 0 2px 0 hsl(0 0% 25% / 5%);
+  font-family: var(--text-font);
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #09111f;
-  --panel: #101a2b;
-  --panel-soft: #15233a;
-  --text: #edf4ff;
-  --muted: #9db1ce;
-  --line: rgba(157, 177, 206, 0.18);
-  --line-soft: rgba(157, 177, 206, 0.1);
-  --accent: #5ec8ff;
-  --accent-strong: #8cf0c0;
-  --accent-soft: rgba(94, 200, 255, 0.12);
-  --accent-hover: #8bdcff;
-  --danger: #ff6b81;
-  --warn-bg: rgba(255, 212, 121, 0.12);
-  --warn-text: #ffd479;
-  --shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
-  font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --background: #181c1a;
+  --foreground: #eceeed;
+  --muted-foreground: #aab2af;
+  --primary: #28879f;
+  --primary-foreground: #b6ecf7;
+  --accent: #1d5b6a;
+  --accent-foreground: #b6ecf7;
+  --border: #3b403e;
+  --cell-border: #3b403e;
+  --input: #474c4a;
+  --outline-border: #474c4a;
+  --ring: #5c6b75;
+  --link: #479bf5;
+  --surface-subtle: #1e2220;
+  --surface-hover: #252927;
+  --base-shadow: #5c5c5c99;
+  --base-shadow-darker: #80808099;
+  --shadow-edge: #80808033;
+  --danger: #ff9592;
+  --danger-solid: #e5484d;
+  --danger-bg: #201314;
+  --danger-border: #72232d;
+  --warn-text: #ffca16;
+  --warn-bg: #1d180f;
+  --warn-border: #5c3d05;
 }
 
 * {
@@ -24,12 +74,10 @@
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top, rgba(94, 200, 255, 0.14), transparent 32%),
-    linear-gradient(180deg, #060c16 0%, #09111f 100%);
-  background-attachment: fixed;
-  color: var(--text);
-  line-height: 1.45;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--text-font);
+  line-height: 1.5;
 }
 
 .page-header,
@@ -44,24 +92,36 @@ body {
   grid-template-columns: 1fr auto;
   gap: 1rem;
   align-items: start;
-  background: linear-gradient(180deg, rgba(16, 26, 43, 0.95), rgba(12, 19, 32, 0.95));
-  border: 1px solid var(--line);
-  border-radius: 0 0 14px 14px;
-  box-shadow: var(--shadow);
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 0.25rem 0.75rem;
   margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .header-copy {
   min-width: 0;
 }
 
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  color: var(--foreground);
+  margin: 0;
+  line-height: 1.25;
+}
+
 .app-title {
-  margin: 0 0 0.7rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.01em;
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  font-weight: 600;
 }
 
 .document-meta {
@@ -75,27 +135,23 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted-foreground);
   min-width: 0;
 }
 
 .case-toolbar {
   margin-top: 0.75rem;
-  background: var(--panel-soft);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.75rem 0.85rem;
 }
 
 .case-field-derived {
   margin: 0 0 0.65rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -103,9 +159,9 @@ body {
 .case-field-derived strong {
   display: block;
   margin-top: 0.3rem;
-  color: var(--text);
-  font-size: 0.92rem;
-  font-weight: 600;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 700;
   letter-spacing: normal;
   text-transform: none;
   overflow-wrap: anywhere;
@@ -121,18 +177,19 @@ body {
 .case-actions select {
   min-width: 180px;
   flex: 1 1 180px;
+  width: auto;
 }
 
 .case-actions-export {
-  margin-top: 0.45rem;
-  padding-top: 0.45rem;
-  border-top: 1px solid var(--line-soft);
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
 }
 
 .case-status {
   margin: 0.55rem 0 0;
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
   overflow-wrap: anywhere;
 }
 
@@ -152,35 +209,65 @@ body {
   border: 0;
 }
 
-h1,
-h2 {
-  margin: 0;
-  line-height: 1.25;
+/* Theme selector: a segmented control like marimo's toolbar toggles. */
+.theme-switch {
+  display: inline-flex;
+  border: 1px solid var(--outline-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  background: var(--background);
+}
+
+.theme-switch button {
+  border: 0;
+  border-right: 1px solid var(--outline-border);
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.theme-switch button:last-child {
+  border-right: 0;
+}
+
+.theme-switch button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.theme-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 700;
 }
 
 .layout {
   display: grid;
   grid-template-columns: minmax(340px, 400px) minmax(0, 1fr) minmax(240px, 300px);
-  gap: 0.85rem;
+  gap: 1rem;
   align-items: start;
   padding-bottom: 1rem;
 }
 
+/* Panels look like marimo cells: background, light border, offset shadow. */
 .panel {
-  background: linear-gradient(180deg, rgba(16, 26, 43, 0.95), rgba(12, 19, 32, 0.95));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  padding: 0.95rem 1.05rem;
+  background: var(--background);
+  border: 1px solid var(--cell-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm-solid);
+  padding: 1rem 1.1rem;
   min-width: 0;
 }
 
 .panel h2 {
-  font-size: 1rem;
-  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--accent);
+  border-bottom: 1px solid var(--border);
 }
 
 .input-panel {
@@ -200,22 +287,21 @@ h2 {
 }
 
 .input-section + .input-section {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--line-soft);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
 }
 
 .input-section h3 {
   margin: 0 0 0.55rem;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--accent-strong);
 }
 
 .field-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.55rem;
+  gap: 0.6rem;
   min-width: 0;
 }
 
@@ -223,9 +309,8 @@ label {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--foreground);
   min-width: 0;
 }
 
@@ -235,31 +320,34 @@ button {
   font: inherit;
 }
 
+/* Inputs follow marimo's form controls. */
 input,
 select {
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 0.45rem 0.55rem;
-  background: var(--panel-soft);
-  color: var(--text);
-  font-size: 0.9rem;
+  border: 1px solid var(--input);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-xs-solid);
 }
 
 select option {
-  background: var(--panel);
-  color: var(--text);
+  background: var(--background);
+  color: var(--foreground);
 }
 
 input::placeholder {
-  color: rgba(157, 177, 206, 0.55);
+  color: var(--muted-foreground);
+  opacity: 0.8;
 }
 
 input:focus,
 select:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(94, 200, 255, 0.25);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--ring), var(--shadow-md-solid);
 }
 
 .meta-field input {
@@ -270,7 +358,7 @@ select:focus {
 
 .units {
   font-weight: 400;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 
 .field-label {
@@ -281,9 +369,8 @@ select:focus {
 
 .field-hint {
   display: block;
-  font-size: 0.74rem;
-  font-weight: 400;
-  color: var(--muted);
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -299,15 +386,15 @@ select:focus {
 .custom-washer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.55rem;
+  gap: 0.6rem;
   min-width: 0;
 }
 
 .belleville-panel {
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius);
   padding: 0.65rem;
-  background: rgba(21, 35, 58, 0.6);
+  background: var(--surface-subtle);
 }
 
 .belleville-header {
@@ -318,8 +405,8 @@ select:focus {
 }
 
 .belleville-header strong {
-  color: var(--text);
-  font-size: 0.86rem;
+  color: var(--foreground);
+  font-size: 0.9rem;
 }
 
 .belleville-rows {
@@ -336,9 +423,9 @@ select:focus {
   gap: 0.45rem;
   align-items: end;
   padding: 0.55rem;
-  border: 1px solid var(--line-soft);
-  border-radius: 8px;
-  background: var(--panel-soft);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius);
+  background: var(--background);
   min-width: 0;
 }
 
@@ -346,39 +433,42 @@ select:focus {
   justify-self: start;
 }
 
+/* Summary cards follow marimo's stat blocks. */
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .summary-card {
-  background: var(--accent-soft);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  padding: 0.6rem 0.65rem;
+  background: var(--background);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs-solid);
+  padding: 0.6rem 0.7rem;
   min-width: 0;
 }
 
 .summary-label {
   display: block;
-  font-size: 0.74rem;
-  color: var(--muted);
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
   margin-bottom: 0.25rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .summary-card strong {
-  font-size: 0.95rem;
-  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
   overflow-wrap: anywhere;
 }
 
 .summary-card-warn {
   background: var(--warn-bg);
-  border-left-color: var(--warn-text);
+  border-color: var(--warn-border);
 }
 
 .summary-card-warn .summary-label,
@@ -394,16 +484,17 @@ select:focus {
   margin-top: 0.35rem;
 }
 
+/* Tables follow marimo's data tables: horizontal rules, muted header. */
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
 }
 
 th,
 td {
-  padding: 0.45rem 0.55rem;
-  border: 1px solid var(--line-soft);
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
 }
@@ -412,33 +503,30 @@ th {
   position: sticky;
   top: 0;
   z-index: 1;
-  font-size: 0.78rem;
-  color: var(--text);
-  background: #16233a;
-  font-weight: 600;
-  border-color: var(--line);
-}
-
-tbody tr:nth-child(even) td {
-  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  background: var(--surface-subtle);
+  border-bottom-color: var(--cell-border);
 }
 
 tbody tr:hover td {
-  background: rgba(94, 200, 255, 0.08);
+  background: var(--surface-hover);
 }
 
 .numeric {
   font-variant-numeric: tabular-nums;
-  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-family: var(--monospace-font);
+  font-size: 0.82rem;
   white-space: nowrap;
-  color: var(--text);
+  color: var(--foreground);
 }
 
 .formula,
 .symbol {
-  font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+  font-family: var(--monospace-font);
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
   overflow-wrap: anywhere;
   word-break: break-word;
   max-width: 18rem;
@@ -448,7 +536,7 @@ tbody tr:hover td {
 .symbol sub {
   font-size: 0.72em;
   line-height: 0;
-  color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 td:first-child {
@@ -459,61 +547,74 @@ td:first-child {
 
 .error {
   color: var(--danger);
-  background: rgba(255, 107, 129, 0.12);
-  border: 1px solid rgba(255, 107, 129, 0.4);
-  border-radius: 8px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius);
   padding: 0.75rem;
 }
 
 .page-footer {
   padding: 0 0 1.25rem;
-  color: var(--muted);
-  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
 }
 
-.secondary-button {
-  border: 1px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
-  border-radius: 7px;
-  padding: 0.45rem 0.75rem;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-
-.secondary-button:hover {
-  background: rgba(94, 200, 255, 0.14);
-}
-
+/* Buttons follow marimo's variants: default (primary), outline, outline-destructive. */
 .primary-button,
+.secondary-button,
 .danger-button {
-  border-radius: 7px;
-  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
   cursor: pointer;
+  font-size: 0.875rem;
   border: 1px solid transparent;
-  font-size: 0.85rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.primary-button:active,
+.secondary-button:active,
+.danger-button:active {
+  box-shadow: none;
 }
 
 .primary-button {
-  background: var(--accent);
-  color: #06131f;
-  border-color: var(--accent);
-  font-weight: 600;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+  font-weight: 700;
 }
 
 .primary-button:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: color-mix(in srgb, var(--primary) 90%, var(--background));
+  border-color: color-mix(in srgb, var(--primary) 90%, var(--background));
+}
+
+.secondary-button {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--outline-border);
+}
+
+.secondary-button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: var(--primary);
 }
 
 .danger-button {
   background: transparent;
-  border-color: var(--danger);
+  border-color: var(--danger-solid);
   color: var(--danger);
+  box-shadow: none;
 }
 
 .danger-button:hover {
-  background: rgba(255, 107, 129, 0.18);
+  background: color-mix(in srgb, var(--danger-solid) 10%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
 }
 
 @media (max-width: 1200px) {

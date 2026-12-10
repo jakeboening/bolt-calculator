@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = [
 #     "marimo==0.26.1",
-#     "boltcalc-notebook @ https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.1/boltcalc_notebook-0.2.1-py3-none-any.whl#sha256=62ccf554f6915a32fde7dfc3f6db594773ed398cca318d16704d9034ee3283b0",
+#     "boltcalc-notebook @ https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.2/boltcalc_notebook-0.2.2-py3-none-any.whl#sha256=cda477d308ccb2eb06671219f749d1679710002cd360d62ddb50de0dea40eae9",
 # ]
 # ///
 

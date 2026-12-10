@@ -12,6 +12,10 @@ Open `index.html` in a modern browser. No server is required.
 - Outputs: preload, load factor, gapping, bolt stress, thermal effects, and
   thread shear
 - Cases can be saved in the browser, exported, and re-imported as JSON
+- Light and dark themes with marimo's colors and fonts (PT Sans, Lora, Fira Mono). The
+  System / Light / Dark switch in the header is remembered in the browser; `#theme=dark`
+  (or `light`, `system`) in the URL opens the page in that theme, so a notebook can link
+  to it in its own theme. The fonts are embedded, see [`css/fonts`](css/fonts/README.md).
 
 After editing sources under `js/`, `css/`, or `index.body.html`, rebuild the
 bundled page:
@@ -51,7 +55,7 @@ JavaScript runtime. It accepts dictionaries and works in ordinary Python as well
 Marimo. Install the versioned wheel from the GitHub release.
 
 ```bash
-python -m pip install "https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.1/boltcalc_notebook-0.2.1-py3-none-any.whl#sha256=62ccf554f6915a32fde7dfc3f6db594773ed398cca318d16704d9034ee3283b0"
+python -m pip install "https://github.com/jakeboening/bolt-calculator/releases/download/v0.2.2/boltcalc_notebook-0.2.2-py3-none-any.whl#sha256=cda477d308ccb2eb06671219f749d1679710002cd360d62ddb50de0dea40eae9"
 ```
 
 ```python
